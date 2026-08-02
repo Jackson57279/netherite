@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "netherite_oracle",
+  "version": "0.1.0",
+  "name": "netherite oracle",
+  "description": "Tape recorder, determinism pins, registry dumps, and golden harness for netherite fidelity verification.",
+  "environment": "*",
+  "entrypoints": {
+    "client": ["net.netherite.oracle.Bootstrap"]
+  },
+  "mixins": ["netherite.mixins.json"],
+  "accessWidener": "netherite.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "1.21.11"
+  }
+}

@@ -119,3 +119,9 @@ magma/assets/portal_tex.h
 magma/assets/sky_atlas.h
 magma/assets/underwater_tex.h
 magma/assets/water_frames.h
+
+# 1.21.11 retarget (docs/MIGRATION.md)
+.tmp/
+java/oracle/run/
+java/oracle/.gradle/
+java/oracle/build/
