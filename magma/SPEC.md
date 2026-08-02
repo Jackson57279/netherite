@@ -1,5 +1,7 @@
 # magma - full C/CUDA software rasterizer for the Minecraft C engine
 
+> Retarget in progress [decided 2026-08-01]: netherite is moving from Minecraft 1.11.2 to 1.21.11. This file still describes 1.11.2 until the relevant MIGRATION.md phase lands. Plan: docs/MIGRATION.md.
+
 The standalone game's supported product surface, survival completion route, launch
 settings, test-hook boundary, and deliberate cuts are defined in `PRODUCT.md`. This
 SPEC remains the renderer architecture and verification contract.

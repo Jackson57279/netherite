@@ -1,5 +1,7 @@
 # netherite
 
+> Retarget in progress [decided 2026-08-01]: netherite is moving from Minecraft 1.11.2 to 1.21.11. This file still describes 1.11.2 until the relevant MIGRATION.md phase lands. Plan: docs/MIGRATION.md.
+
 From-scratch C/CUDA Minecraft **1.11.2** (bit-verified vs the real Java game) +
 batched CUDA RL.
 

@@ -28,7 +28,10 @@ live here; do not conflate them:
 - Minecarts/rails as simulation (render models only), maps, anvils, beacons,
   jukeboxes, note blocks, signs, doors, pressure plates, hoppers.
 - Horses/donkeys/mules (entity skipped), zombie villager as a distinct model.
-- Versions other than 1.11.2.
+- Versions other than 1.21.11. `[decided 2026-08-01]` Full retarget from
+  1.11.2 to 1.21.11 adopted; plan and phase status: `docs/MIGRATION.md`. The
+  code on this branch is 1.11.2 until MIGRATION.md P4 lands; 1.11.2 support
+  is dropped at the end of the retarget, with no dual-version abstraction.
 
 ## 2. Open (in scope, tracked in OPEN_DIVERGENCES/VERIFY)
 

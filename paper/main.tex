@@ -322,6 +322,7 @@ Because rendering and replay are deterministic, the same machinery produces pair
 
 \textbf{Open pixel residuals.} First-person hand use poses (bow/eat/shield), some particle families, fortress structure placement (terrain matches; the structure generator disagrees on placement), animated-texture phase, the inventory 3D player preview, and portal/underwater full-frame composites (currently capture-blocked by oracle-side A/B instability) remain open and are individually measured in the ledger.
 
+% Retarget [decided 2026-08-01]: netherite is moving to Minecraft 1.21.11 (docs/MIGRATION.md). The results in this paper are 1.11.2 results and stay as stated; the version prose and pair_sim2real.py environment string flip at MIGRATION.md P8.
 \textbf{Single version, single node.} Only Minecraft 1.11.2 is targeted; multi-GPU training is out of scope for the current gates and unmeasured.
 
 \textbf{Verification is coverage-bounded.} ``Bit-verified'' means that every canonical tape and gated scene is evaluated behind frozen thresholds, with failures and residuals ledgered. It is not a proof over all reachable game states; the flywheel's job is to keep growing the tested surface adversarially.

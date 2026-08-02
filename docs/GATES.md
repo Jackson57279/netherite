@@ -106,6 +106,24 @@ Status: SHIPPED as `netherite_sweep.sh` (repo root). `--quick` is green today ex
 steps listed as SKIP (known-broken `make test-config` at HEAD; artifact-gated steps).
 A FAIL exits nonzero; SKIPs never do.
 
+## Retarget phases (1.11.2 -> 1.21.11)
+
+`[decided 2026-08-01]` The four ship gates above are being restored on Minecraft
+1.21.11. Full plan, deltas, and acceptance detail: `docs/MIGRATION.md` section 5.
+Work runs on branch `retarget/1.21`; master stays verifiable on 1.11.2 until P4.
+
+| Phase | Scope | Accept (summary) | Status |
+|-------|-------|------------------|--------|
+| P0 | Reconnaissance spike | headless deterministic 1.21.11 client on llvmpipe; every SPIKE resolved with a citation (`docs/retarget/P0_FINDINGS.md`) | IN PROGRESS |
+| P1 | Fabric oracle harness | bootstrap on clean box; qrl obs round-trip; schema-2 tape, byte-identical physics on replayed input | NOT STARTED |
+| P2 | Generated data spine | every generator hash == live RegistryDump; double-run byte-identical | NOT STARTED |
+| P3 | Representation refactor | signed y + global state ids on 1.11.2 semantics; pre-existing goldens still green | NOT STARTED |
+| P4 | Worldgen: terrain | 8 seeds, 16x16-chunk region bitwise == oracle dump pre-decoration; CUDA == CPU | NOT STARTED |
+| P5 | Worldgen: decoration + structures | same 8 seeds bitwise after decoration; structure placement matches | NOT STARTED |
+| P6 | Sim tick, items, entities, light, fluids | all surviving kernels green; verify_cpu/cuda/vec-env bit-exact; physics tape tol 1e-9 | NOT STARTED |
+| P7 | Renderer, assets, product surface | atlases regenerate byte-identically; ui gates within baseline; >=3000-tick tape day-bit-exact | NOT STARTED |
+| P8 | RL retrain + gate restoration | all four ship gates green on 1.21.11 | NOT STARTED |
+
 ## Running the sweep
 
 ```bash
@@ -126,5 +144,6 @@ sweep is `verify/nightly_verify.sh`, per-kernel CPU==CUDA verifies are
 
 - Dragon-fight RL (the sim supports the fight; no RL training on it)
 - Multiplayer / servers
-- Any Minecraft version other than 1.11.2
+- Any Minecraft version other than 1.21.11 (`[decided 2026-08-01]` retarget
+  from 1.11.2 adopted; see "Retarget phases" above and `docs/MIGRATION.md`)
 - Multi-GPU training or inference (single-GPU pins only)

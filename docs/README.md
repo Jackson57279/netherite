@@ -23,6 +23,8 @@ How-tos, product gates, and history. **Agents start at root `AGENTS.md`**, not h
 | `BOOTSTRAP.md` | Regenerate Mojang-derived oracle/assets locally |
 | `RUNBOOK.md` | How to run the game, agent stack, RL bridge, sweep |
 | `GATES.md` | Product name "netherite" + four ship gates + sweep |
+| `MIGRATION.md` | 1.11.2 -> 1.21.11 retarget plan, phases, status |
+| `retarget/` | Retarget working docs (`P0_FINDINGS.md` etc.) |
 | `DEVLOG.md` | Journey, hard lessons, dated notes |
 | `archive/` | GROK_REPORT, legacy-games learnings dump |
 

@@ -1,5 +1,7 @@
 # CENSUS - every 1.11.2 feature vs magma, one row each
 
+> Retarget in progress [decided 2026-08-01]: netherite is moving from Minecraft 1.11.2 to 1.21.11. This file still describes 1.11.2 until the relevant MIGRATION.md phase lands. Plan: docs/MIGRATION.md.
+
 Produced 2026-07-30 by the GOAL.md P1 fan-out: four parallel delegate sweeps
 of the oracle registries (java/oracle-src) against the magma implementation,
 with per-row citations. Domain files hold the rows; this page is the index

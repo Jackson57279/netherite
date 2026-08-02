@@ -1,5 +1,7 @@
 # VERIFY - the magma verification flywheel
 
+> Retarget in progress [decided 2026-08-01]: netherite is moving from Minecraft 1.11.2 to 1.21.11. This file still describes 1.11.2 until the relevant MIGRATION.md phase lands. Plan: docs/MIGRATION.md.
+
 THE verification doc. PRODUCT.md is the product contract; OPEN_DIVERGENCES.md
 is the open-bug board; this file is how we know magma is right. Ground truth
 is ALWAYS the real Java 1.11.2 game (the oracle), never a self-captured golden

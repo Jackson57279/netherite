@@ -1,5 +1,7 @@
 # blaze: Minecraft 1.11.2 simulation -> C/CUDA for batched RL
 
+> Retarget in progress [decided 2026-08-01]: netherite is moving from Minecraft 1.11.2 to 1.21.11. This file still describes 1.11.2 until the relevant MIGRATION.md phase lands. Plan: docs/MIGRATION.md.
+
 Goal: port as much of MC 1.11.2's *simulation* (world, blocks, fluids, light, entities, mobs,
 crafting, win condition) into data-oriented C that compiles BOTH ways - single-instance CPU
 (the reference oracle) and a batched CUDA megakernel (N parallel envs) - from one

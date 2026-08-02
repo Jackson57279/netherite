@@ -23,6 +23,11 @@ One-shot clean box: `bash scripts/setup_and_verify.sh` (then `--full` with GPU).
 
 ## What this repo is
 
+**Retarget in progress** `[decided 2026-08-01]`: the product is moving from
+Minecraft 1.11.2 to **1.21.11** (Fabric oracle, JDK 21+). Plan and phase status:
+`docs/MIGRATION.md`. Until MIGRATION.md P4 lands, the code and everything below
+still describes 1.11.2 - that is deliberate (the repo is never unverifiable).
+
 From-scratch C/CUDA reimplementation of Minecraft 1.11.2 (magma + blaze),
 bit-verified against the real Java game, plus a batched CUDA RL env (blaze).
 Product name: **netherite**. Trees:
@@ -40,6 +45,7 @@ Glossary and naming rationale (incl. the blaze mob collision): `NAMES.md`.
 
 | Need | Open |
 |------|------|
+| 1.21.11 retarget plan / phase status | `docs/MIGRATION.md`, `docs/retarget/P0_FINDINGS.md` |
 | First clone / no oracle-src | `docs/BOOTSTRAP.md` |
 | How to play, VNC, qrl, sweep | `docs/RUNBOOK.md` |
 | Ship criteria / gate status | `docs/GATES.md` |

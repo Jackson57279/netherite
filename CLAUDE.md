@@ -9,6 +9,7 @@ auto-load has a project file; it does not duplicate the full map.
 | Topic | File |
 |-------|------|
 | Commands, gotchas, doc map | `AGENTS.md` |
+| 1.21.11 retarget plan / status | `docs/MIGRATION.md` |
 | First-clone bootstrap | `docs/BOOTSTRAP.md` |
 | Play / VNC / qrl / sweep | `docs/RUNBOOK.md` |
 | Product gates | `docs/GATES.md` |
