@@ -54,11 +54,22 @@ extracted locally to `java/oracle-src-1.21/` (gitignored, Mojang-derived).
 | 23 | Light engine class set | `world/level/lighting/`: `LevelLightEngine` over `LightEngine`/`BlockLightEngine`/`SkyLightEngine`, `LayerLightSectionStorage` + `DataLayer` maps, `ChunkSkyLightSources`, `DynamicGraphMinFixedPoint`, `LeveledPriorityQueue` - matches the plan's queue-based increase/decrease model | dir listing |
 | 24 | Explosion API | `ExplosionDamageCalculator` + `ServerExplosion` (server-side explosion split) confirmed; constants for `combat_math.h`/`explosion.h` re-derive from these | `world/level/` listing |
 
-## Pending (require runClient)
+| 25 | Torch-flicker pin target | Survives: `client/renderer/LightTexture.java:79` accumulates `(rand.nextFloat()-rand.nextFloat())*rand.nextFloat()*rand.nextFloat()*0.1` per tick - but from an instance `RandomSource` field (line 54), not `Math.random()`. `MixinPinTorchFlicker`'s successor pins the field or the tick method; strictly easier than 1.11 | `LightTexture.java:54,79` |
+
+## runClient smoke test - PASSED (partial P-7)
+
+`gradle runClient` with `LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe` and
+**no GL version override** boots 1.21.11 + Fabric Loader 0.19.3 to the title
+screen on this box (DISPLAY :0, Mesa 26.1.5 llvmpipe): all 16 atlases created,
+sound engine started, `[netherite-oracle] loaded` printed from the Bootstrap
+entrypoint, mixin subsystem at JAVA_21. Killed deliberately after boot (the
+gradle "BUILD FAILED" in the log is the kill, not a launch failure).
+
+## Pending (the remaining P0 accept item)
 
 | # | SPIKE | Blocked on |
 |---|-------|-----------|
-| P-7 | Two-run bit-identical screenshots on llvmpipe (the stop/reassess gate) | runClient to a generated world under Xvfb with the flicker pin ported |
+| P-7b | Two-run bit-identical screenshots at tick 100 in a generated world (the stop/reassess gate) | needs the flicker pin ported (item 25 - `LightTexture`), scripted world creation, and Xvfb (not installed on this box; use anvil's `:1` stack or install Xvfb). The context-creation half of the risk is retired by the smoke test above |
 
 ## Toolchain facts
 
