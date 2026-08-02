@@ -32,25 +32,33 @@ own `javaVersion` for 1.21.11 is `majorVersion: 21` (version json
 | 14 | Worldgen data layout | CONFIRMED: `data/minecraft/worldgen/{density_function (35 files), noise, noise_settings, biome, configured_feature, placed_feature, structure, structure_set, template_pool, multi_noise_biome_source_parameter_list, ...}`; `noise_settings/overworld.json` has the full `noise_router` (15 slots incl. `final_density`, aquifer/vein slots), `surface_rule`, `legacy_random_source: false` (=> xoroshiro), `aquifers_enabled`, `ore_veins_enabled` | server jar |
 | 15 | Dimension heights | Overworld `min_y: -64, height: 384` from `dimension_type/overworld.json`, data-driven as planned | server jar |
 | 16 | Overworld biome scheme | six-parameter climate; full parameter list dumped by `--reports` into `biome_parameters/` - the P2 generator does not need to parse `multi_noise_biome_source_parameter_list` by hand | reports output |
+| 17 | Parchment for 1.21.11 | YES: `org.parchmentmc.data:parchment-1.21.11`, release `2025.12.20` (add in P1; oracle builds mojmap-only for now) | maven.parchmentmc.org metadata |
 
 Also noted: `terrain.fsh` does nearest-with-RGSS supersampled texel sampling
 and imports `chunksection.glsl` - the shading model magma imitates in P7 is
 richer than a plain texelFetch; read these three shaders when re-deriving
 `shade.c`.
 
-## Pending (require decompile or runClient)
+## Resolved from the decompile (genSources, 3m19s, BUILD SUCCESSFUL)
+
+Sources jar: loom-cache `minecraft-merged-3cd55d26b7-1.21.11-...-sources.jar`,
+extracted locally to `java/oracle-src-1.21/` (gitignored, Mojang-derived).
+
+| # | SPIKE | Answer | Evidence |
+|---|-------|--------|----------|
+| 18 | Decompiled file count | **6,622** .java files (`net/minecraft/**` + `com/mojang/**`) - bootstrap assertion becomes `>=6600` | genSources output + find count |
+| 19 | `Mth` sin table | Same 65,536-entry table, same scale `10430.378350470453` - BUT `sin`/`cos` now take **double** and index via `(long)(d * SCALE) & 65535L` (1.11 was float mul + int cast). `MixinMathHelper`'s successor must pin the new signature; C `mc_math.h` sin path needs the double-input audit | `util/Mth.java:30-51` |
+| 20 | `fogColor1` analogue | **GONE.** `client/renderer/fog/` is `FogRenderer` (181 lines, pure per-frame lerps) + stateless per-environment classes (`AtmosphericFogEnvironment`, `WaterFogEnvironment`, ...); no temporal smoother, no persisted color state anywhere in the package. The t=0 fog-seed hack, `MAGMA_FOG_C1_INIT`, and the tape `fog_color1` header field all die with schema 2 | `client/renderer/fog/**` grep for smooth/previous/lastUpdate: zero hits |
+| 21 | 1.21.6 render rewrite present | YES: `com/mojang/blaze3d/{buffers,opengl,framegraph,pipeline}` - `GpuDevice`/`RenderPipeline` world. Frame capture stays easy: `client/Screenshot.grab(File, RenderTarget, ...)` -> `NativeImage` readback survives as the hook point | `blaze3d/` tree, `client/Screenshot.java:27-32` |
+| 22 | `NoiseChunk` shape | As planned: `interpolators` list, `FlatCache`/`Cache2D`/`CacheOnce`/`CellCache` inner classes, `cellWidth`/`cellHeight` from noise settings, `interpolationCounter` sequencing cell visits. The P4 golden targets exactly this class; `overworld.json` has `legacy_random_source: false` => xoroshiro for overworld noise | `levelgen/NoiseChunk.java` |
+| 23 | Light engine class set | `world/level/lighting/`: `LevelLightEngine` over `LightEngine`/`BlockLightEngine`/`SkyLightEngine`, `LayerLightSectionStorage` + `DataLayer` maps, `ChunkSkyLightSources`, `DynamicGraphMinFixedPoint`, `LeveledPriorityQueue` - matches the plan's queue-based increase/decrease model | dir listing |
+| 24 | Explosion API | `ExplosionDamageCalculator` + `ServerExplosion` (server-side explosion split) confirmed; constants for `combat_math.h`/`explosion.h` re-derive from these | `world/level/` listing |
+
+## Pending (require runClient)
 
 | # | SPIKE | Blocked on |
 |---|-------|-----------|
-| P-1 | `Mth` sin table unchanged | genSources decompile (running) |
-| P-2 | `fogColor1` CPU-side analogue in `FogRenderer`; tape header field fate | decompile |
-| P-3 | 1.21.6 `RenderPipeline`/`GpuDevice` rewrite - where the frame-capture mixin hooks | decompile + one capture mixin on runClient |
-| P-4 | `NoiseChunk` cell-visit order / cache-op semantics | decompile (early P4 golden) |
-| P-5 | Decompiled file count for the bootstrap assertion | genSources output |
-| P-6 | Exact 1.21.11 light-engine class set | decompile |
-| P-7 | Two-run bit-identical screenshots on llvmpipe (the stop/reassess gate) | runClient under Xvfb with flicker pin |
-| P-8 | `ExplosionDamageCalculator` / block-interaction mode | decompile |
-| P-9 | Parchment build for 1.21.11 | check maven.parchmentmc.org; oracle currently builds mojmap-only, parchment is a P1 nicety |
+| P-7 | Two-run bit-identical screenshots on llvmpipe (the stop/reassess gate) | runClient to a generated world under Xvfb with the flicker pin ported |
 
 ## Toolchain facts
 
