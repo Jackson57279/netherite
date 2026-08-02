@@ -24,6 +24,15 @@ dependencies {
 
 loom {
     accessWidenerPath = file("src/main/resources/netherite.accesswidener")
+    runs {
+        named("client") {
+            programArgs("--width", "1280", "--height", "720")
+            // bench session: auto-join the chunkgen server
+            if (System.getenv("NETHERITE_QUICKPLAY") != null) {
+                programArgs("--quickPlayMultiplayer", System.getenv("NETHERITE_QUICKPLAY"))
+            }
+        }
+    }
 }
 
 tasks.withType<JavaCompile> { options.release = 21 }
